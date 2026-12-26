@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f2ec;
+  --paper-alt: #eae6dc;
+  --ink: #141518;
+  --ink-muted: #555961;
+  --border: #d4cfc4;
+  --panel: #15171a;
+  --panel-elevated: #1e2126;
+  --panel-border: #2c3038;
+  --panel-text: #f3f4f6;
+  --panel-muted: #9ca3af;
+  --critical: #dc2626;
+  --degraded: #d97706;
+  --noisy: #a16207;
+  --cosmetic: #2563eb;
+  --resilient: #059669;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Tactile industrial breaker housing texture */
+.panel-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 21, 24, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 21, 24, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-12-26T05:26:14.263Z",
+  "nodeVersion": "v26.15.1",
+  "platform": "win32-x64",
+  "fixtureSummary": {
+    "iterations": 10,
+    "accuracyMatches": 10,
+    "accuracyPct": 100,
+    "p50Ms": 8118,
+    "p95Ms": 8264,
+    "avgNoisePct": 0.01,
+    "sampleLastRun": {
+      "run": 10,
+      "ok": true,
+      "durationMs": 8136,
+      "naturalNoiseDiffPct": 0.01,
+      "payments": {
+        "origin": "http://127.0.0.1:50982",
+        "verdict": "CRITICAL_OUTAGE",
+        "durationMs": 1536,
+        "blockedRequestCount": 1,
+        "blockedResourceTypes": [
+          "script"
+        ],
+        "rawVisualDiffPct": 0.07,
+        "naturalNoiseDiffPct": 0.01,
+        "netVisualImpactPct": 0.06,
+        "textLossPct": 9.06,
+        "newBrokenImages": 0,
+        "probeStatus": "failed",
+        "probeDetail": "Missing expected element: #order-confirm",
+        "newPageErrors": [
+          "Cannot read properties of undefined (reading 'charge')"
+        ],
+        "newConsoleErrors": [],
+        "rawNewConsoleErrorCount": 1,
+        "ssrfBlockedCount": 0,
+        "navigationError": null
+      },
+      "assets": {
+        "origin": "http://127.0.0.1:50983",
+        "verdict": "DEGRADED",
+        "durationMs": 1523,
+        "blockedRequestCount": 2,
+        "blockedResourceTypes": [
+          "stylesheet",
+          "image"
+        ],
+        "rawVisualDiffPct": 96.57,
+        "naturalNoiseDiffPct": 0.01,
+        "netVisualImpactPct": 96.56,
+        "textLossPct": 0,
+        "newBrokenImages": 1,
+        "probeStatus": "passed",
+        "probeDetail": "Visible: #order-confirm",
+        "newPageErrors": [],
+        "newConsoleErrors": [],
+        "rawNewConsoleErrorCount": 2,
+        "ssrfBlockedCount": 0,
+        "navigationError": null
+      },
+      "analytics": {
+        "origin": "http://127.0.0.1:50984",
+        "verdict": "RESILIENT",
+        "durationMs": 1550,
+        "blockedRequestCount": 1,
+        "blockedResourceTypes": [
+          "script"
+        ],
+        "rawVisualDiffPct": 0.01,
+        "naturalNoiseDiffPct": 0.01,
+        "netVisualImpactPct": 0,
+        "textLossPct": 0,
+        "newBrokenImages": 0,
+        "probeStatus": "passed",
+        "probeDetail": "Visible: #order-confirm",
+        "newPageErrors": [],
+        "newConsoleErrors": [],
+        "rawNewConsoleErrorCount": 1,
+        "ssrfBlockedCount": 0,
+        "navigationError": null
+      }
+    }
+  },
+  "publicSummary": [
+    {
+      "url": "https://example.com",
+      "iterations": 3,
+      "succeeded": 3,
+      "p50Ms": 2937,
+      "p95Ms": 2942,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "statusCode": 200,
+          "durationMs": 2942,
+          "naturalNoiseDiffPct": 0,
+          "thirdPartyOriginCount": 0,
+          "experiments": []
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "statusCode": 200,
+          "durationMs": 2937,
+          "naturalNoiseDiffPct": 0,
+          "thirdPartyOriginCount": 0,
+          "experiments": []
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "statusCode": 200,
+          "durationMs": 2935,
+          "naturalNoiseDiffPct": 0,
+          "thirdPartyOriginCount": 0,
+          "experiments": []
+        }
+      ]
+    },
+    {
+      "url": "https://news.ycombinator.com",
+      "iterations": 3,
+      "succeeded": 3,
+      "p50Ms": 3465,
+      "p95Ms": 3623,
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "statusCode": 200,
+          "durationMs": 3623,
+          "naturalNoiseDiffPct": 0,
+          "thirdPartyOriginCount": 0,
+          "experiments": []
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "statusCode": 200,
+          "durationMs": 3465,
+          "naturalNoiseDiffPct": 0,
+          "thirdPartyOriginCount": 0,
+          "experiments": []
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "statusCode": 200,
+          "durationMs": 3405,
+          "naturalNoiseDiffPct": 0,
+          "thirdPartyOriginCount": 0,
+          "experiments": []
+        }
+      ]
+    }
+  ]
+}

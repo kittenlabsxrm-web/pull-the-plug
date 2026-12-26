@@ -1,0 +1,668 @@
+{
+  "generatedAt": "2026-12-26T05:44:00.161Z",
+  "architecture": "single-pass-fanout-jpeg-960x540-no-swiftshader",
+  "region": "us-east-1",
+  "functionName": "pull-the-plug-chaos-worker",
+  "memoryLimitMb": 512,
+  "security": {
+    "total": 5,
+    "passed": 5,
+    "tests": [
+      {
+        "name": "Missing signature",
+        "ok": true,
+        "status": 401,
+        "elapsedMs": 2014,
+        "error": "INVALID_SIGNATURE"
+      },
+      {
+        "name": "Invalid signature",
+        "ok": true,
+        "status": 401,
+        "elapsedMs": 264,
+        "error": "INVALID_SIGNATURE"
+      },
+      {
+        "name": "SSRF IMDS 169.254.169.254",
+        "ok": true,
+        "status": 400,
+        "elapsedMs": 98,
+        "error": "SSRF_BLOCKED:PRIVATE_IP_LITERAL"
+      },
+      {
+        "name": "SSRF loopback 127.0.0.1",
+        "ok": true,
+        "status": 400,
+        "elapsedMs": 96,
+        "error": "SSRF_BLOCKED:PRIVATE_IP_LITERAL"
+      },
+      {
+        "name": "SSRF localhost",
+        "ok": true,
+        "status": 400,
+        "elapsedMs": 96,
+        "error": "SSRF_BLOCKED:FORBIDDEN_HOSTNAME"
+      }
+    ]
+  },
+  "probes": [
+    {
+      "url": "https://www.wikipedia.org/",
+      "ok": true,
+      "lambdaStatus": 200,
+      "pageStatus": 200,
+      "coldStart": true,
+      "elapsedMs": 14251,
+      "workerDurationMs": 13717,
+      "responseKB": 76.2,
+      "screenshotPresent": true,
+      "screenshotError": null,
+      "thirdPartyCount": 0,
+      "origins": [],
+      "error": null
+    },
+    {
+      "url": "https://www.python.org/",
+      "ok": true,
+      "lambdaStatus": 200,
+      "pageStatus": 200,
+      "coldStart": false,
+      "elapsedMs": 5153,
+      "workerDurationMs": 4510,
+      "responseKB": 85.4,
+      "screenshotPresent": true,
+      "screenshotError": null,
+      "thirdPartyCount": 5,
+      "origins": [
+        "https://analytics.python.org",
+        "https://ajax.googleapis.com",
+        "https://donate.python.org",
+        "https://console.python.org",
+        "https://2p66nmmycsj3.statuspage.io"
+      ],
+      "error": null
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "ok": true,
+      "lambdaStatus": 200,
+      "pageStatus": 200,
+      "coldStart": false,
+      "elapsedMs": 5466,
+      "workerDurationMs": 4631,
+      "responseKB": 83.9,
+      "screenshotPresent": true,
+      "screenshotError": null,
+      "thirdPartyCount": 1,
+      "origins": [
+        "https://incoming.telemetry.mozilla.org"
+      ],
+      "error": null
+    },
+    {
+      "url": "https://www.w3.org/",
+      "ok": false,
+      "lambdaStatus": 200,
+      "pageStatus": 403,
+      "coldStart": false,
+      "elapsedMs": 10940,
+      "workerDurationMs": 9989,
+      "responseKB": 30.8,
+      "screenshotPresent": true,
+      "screenshotError": null,
+      "thirdPartyCount": 1,
+      "origins": [
+        "https://challenges.cloudflare.com"
+      ],
+      "error": ""
+    }
+  ],
+  "benchmark": {
+    "totalRuns": 10,
+    "succeededRuns": 10,
+    "successRatePct": 100,
+    "fanoutP50Ms": 10125,
+    "fanoutP95Ms": 22196,
+    "avgSinglePassKB": 88.4,
+    "suites": [
+      {
+        "url": "https://www.python.org/",
+        "iterations": 5,
+        "succeeded": 5,
+        "p50Ms": 10038,
+        "p95Ms": 22196,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "url": "https://www.python.org/",
+            "pageStatus": 200,
+            "elapsedMs": 22196,
+            "passAColdStart": false,
+            "passAWorkerMs": 4419,
+            "passBWorkerMs": 14563,
+            "passAKB": 85.4,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 0,
+            "thirdPartyOriginCount": 5,
+            "thirdPartyOrigins": [
+              "https://analytics.python.org",
+              "https://ajax.googleapis.com",
+              "https://donate.python.org",
+              "https://console.python.org",
+              "https://2p66nmmycsj3.statuspage.io"
+            ],
+            "experiments": [
+              {
+                "origin": "https://ajax.googleapis.com",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": true,
+                "workerDurationMs": 13798,
+                "responseKB": 85.3,
+                "blockedRequestCount": 3,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://donate.python.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 4019,
+                "responseKB": 62.2,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 25.35,
+                "netVisualImpactPct": 25.35,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://analytics.python.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": true,
+                "workerDurationMs": 13801,
+                "responseKB": 84.6,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 3.33,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "url": "https://www.python.org/",
+            "pageStatus": 200,
+            "elapsedMs": 10038,
+            "passAColdStart": false,
+            "passAWorkerMs": 3923,
+            "passBWorkerMs": 4422,
+            "passAKB": 85.4,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 0,
+            "thirdPartyOriginCount": 5,
+            "thirdPartyOrigins": [
+              "https://analytics.python.org",
+              "https://ajax.googleapis.com",
+              "https://donate.python.org",
+              "https://console.python.org",
+              "https://2p66nmmycsj3.statuspage.io"
+            ],
+            "experiments": [
+              {
+                "origin": "https://ajax.googleapis.com",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 3942,
+                "responseKB": 85.3,
+                "blockedRequestCount": 3,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://donate.python.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 3858,
+                "responseKB": 62.2,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 25.35,
+                "netVisualImpactPct": 25.35,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://analytics.python.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4183,
+                "responseKB": 84.6,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "ok": true,
+            "url": "https://www.python.org/",
+            "pageStatus": 200,
+            "elapsedMs": 10125,
+            "passAColdStart": false,
+            "passAWorkerMs": 4197,
+            "passBWorkerMs": 4328,
+            "passAKB": 85.4,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 0,
+            "thirdPartyOriginCount": 5,
+            "thirdPartyOrigins": [
+              "https://analytics.python.org",
+              "https://ajax.googleapis.com",
+              "https://donate.python.org",
+              "https://console.python.org",
+              "https://2p66nmmycsj3.statuspage.io"
+            ],
+            "experiments": [
+              {
+                "origin": "https://ajax.googleapis.com",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 3867,
+                "responseKB": 85.3,
+                "blockedRequestCount": 3,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://donate.python.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 3474,
+                "responseKB": 62.2,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 25.35,
+                "netVisualImpactPct": 25.35,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://analytics.python.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4303,
+                "responseKB": 84.6,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 4,
+            "ok": true,
+            "url": "https://www.python.org/",
+            "pageStatus": 200,
+            "elapsedMs": 9475,
+            "passAColdStart": false,
+            "passAWorkerMs": 3948,
+            "passBWorkerMs": 3957,
+            "passAKB": 85.4,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 0,
+            "thirdPartyOriginCount": 5,
+            "thirdPartyOrigins": [
+              "https://analytics.python.org",
+              "https://ajax.googleapis.com",
+              "https://donate.python.org",
+              "https://console.python.org",
+              "https://2p66nmmycsj3.statuspage.io"
+            ],
+            "experiments": [
+              {
+                "origin": "https://ajax.googleapis.com",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4067,
+                "responseKB": 85.3,
+                "blockedRequestCount": 3,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://donate.python.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 3833,
+                "responseKB": 62.2,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 25.35,
+                "netVisualImpactPct": 25.35,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://analytics.python.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4034,
+                "responseKB": 84.6,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 5,
+            "ok": true,
+            "url": "https://www.python.org/",
+            "pageStatus": 200,
+            "elapsedMs": 9405,
+            "passAColdStart": false,
+            "passAWorkerMs": 3982,
+            "passBWorkerMs": 4094,
+            "passAKB": 85.4,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 0,
+            "thirdPartyOriginCount": 5,
+            "thirdPartyOrigins": [
+              "https://analytics.python.org",
+              "https://ajax.googleapis.com",
+              "https://donate.python.org",
+              "https://console.python.org",
+              "https://2p66nmmycsj3.statuspage.io"
+            ],
+            "experiments": [
+              {
+                "origin": "https://ajax.googleapis.com",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4232,
+                "responseKB": 85.3,
+                "blockedRequestCount": 3,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://donate.python.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 3585,
+                "responseKB": 62.2,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 25.35,
+                "netVisualImpactPct": 25.35,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              },
+              {
+                "origin": "https://analytics.python.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4234,
+                "responseKB": 84.6,
+                "blockedRequestCount": 1,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 3.33,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        "iterations": 5,
+        "succeeded": 5,
+        "p50Ms": 10772,
+        "p95Ms": 11024,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+            "pageStatus": 200,
+            "elapsedMs": 10859,
+            "passAColdStart": false,
+            "passAWorkerMs": 4628,
+            "passBWorkerMs": 4319,
+            "passAKB": 95.1,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 12.78,
+            "thirdPartyOriginCount": 1,
+            "thirdPartyOrigins": [
+              "https://incoming.telemetry.mozilla.org"
+            ],
+            "experiments": [
+              {
+                "origin": "https://incoming.telemetry.mozilla.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4708,
+                "responseKB": 98.3,
+                "blockedRequestCount": 4,
+                "rawVisualDiffPct": 10.67,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+            "pageStatus": 200,
+            "elapsedMs": 11024,
+            "passAColdStart": false,
+            "passAWorkerMs": 4676,
+            "passBWorkerMs": 4634,
+            "passAKB": 96.7,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 3.65,
+            "thirdPartyOriginCount": 1,
+            "thirdPartyOrigins": [
+              "https://incoming.telemetry.mozilla.org"
+            ],
+            "experiments": [
+              {
+                "origin": "https://incoming.telemetry.mozilla.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 4120,
+                "responseKB": 84.4,
+                "blockedRequestCount": 2,
+                "rawVisualDiffPct": 12.96,
+                "netVisualImpactPct": 9.31,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "ok": true,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+            "pageStatus": 200,
+            "elapsedMs": 9934,
+            "passAColdStart": false,
+            "passAWorkerMs": 3909,
+            "passBWorkerMs": 4546,
+            "passAKB": 83.9,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 10.36,
+            "thirdPartyOriginCount": 1,
+            "thirdPartyOrigins": [
+              "https://incoming.telemetry.mozilla.org"
+            ],
+            "experiments": [
+              {
+                "origin": "https://incoming.telemetry.mozilla.org",
+                "ok": true,
+                "verdict": "RESILIENT",
+                "coldStart": false,
+                "workerDurationMs": 4068,
+                "responseKB": 84.4,
+                "blockedRequestCount": 2,
+                "rawVisualDiffPct": 0,
+                "netVisualImpactPct": 0,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 4,
+            "ok": true,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+            "pageStatus": 200,
+            "elapsedMs": 10772,
+            "passAColdStart": false,
+            "passAWorkerMs": 4509,
+            "passBWorkerMs": 4711,
+            "passAKB": 97,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 1.11,
+            "thirdPartyOriginCount": 1,
+            "thirdPartyOrigins": [
+              "https://incoming.telemetry.mozilla.org"
+            ],
+            "experiments": [
+              {
+                "origin": "https://incoming.telemetry.mozilla.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 4225,
+                "responseKB": 85.2,
+                "blockedRequestCount": 4,
+                "rawVisualDiffPct": 12.8,
+                "netVisualImpactPct": 11.69,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          },
+          {
+            "run": 5,
+            "ok": true,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+            "pageStatus": 200,
+            "elapsedMs": 10575,
+            "passAColdStart": false,
+            "passAWorkerMs": 4210,
+            "passBWorkerMs": 4840,
+            "passAKB": 83.9,
+            "screenshotPresent": true,
+            "screenshotError": null,
+            "naturalNoiseDiffPct": 2.25,
+            "thirdPartyOriginCount": 1,
+            "thirdPartyOrigins": [
+              "https://incoming.telemetry.mozilla.org"
+            ],
+            "experiments": [
+              {
+                "origin": "https://incoming.telemetry.mozilla.org",
+                "ok": true,
+                "verdict": "DEGRADED",
+                "coldStart": false,
+                "workerDurationMs": 4362,
+                "responseKB": 98.7,
+                "blockedRequestCount": 4,
+                "rawVisualDiffPct": 13.16,
+                "netVisualImpactPct": 10.91,
+                "textLossPct": 0,
+                "newBrokenImages": 0,
+                "newPageErrorsCount": 0,
+                "newConsoleErrorsCount": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

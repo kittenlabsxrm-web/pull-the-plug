@@ -1,0 +1,19 @@
+{
+  "name": "pull-the-plug-lambda-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:ssrf": "node test-ssrf.mjs",
+    "bench": "node benchmark.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^133.0.0",
+    "pixelmatch": "^6.0.0",
+    "playwright-core": "^1.50.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "jpeg-js": "^0.4.4"
+  }
+}

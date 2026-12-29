@@ -51,7 +51,7 @@ export default function SwitchboardApp({
   const loadRunBySlug = async (slug: string) => {
     setErrorMsg(null);
     setIsRunning(true);
-    setRunStage(`Loading saved report ${slug} from PostgreSQL...`);
+    setRunStage(`Loading saved report ${slug} from Amplify Data...`);
     try {
       const res = await fetch(`/api/experiments/${encodeURIComponent(slug)}`, { cache: "no-store" });
       if (!res.ok) {
@@ -93,7 +93,7 @@ export default function SwitchboardApp({
       setRunStage("Fanning out Baseline B + up to 3 unplugged dependency passes in parallel...");
     }, 5200);
     const stageTimer3 = setTimeout(() => {
-      setRunStage("Computing pixel deltas, noise subtraction, and saving to PostgreSQL 17...");
+      setRunStage("Computing pixel deltas, noise subtraction, and saving to Amplify Data...");
     }, 9800);
 
     try {
@@ -336,7 +336,7 @@ export default function SwitchboardApp({
             </div>
             <div className="flex justify-between">
               <span>State Store</span>
-              <span className="text-neutral-200">Amplify Postgres 17</span>
+              <span className="text-neutral-200">Amplify Gen 2 Data</span>
             </div>
             <div className="flex justify-between">
               <span>SSRF Protection</span>

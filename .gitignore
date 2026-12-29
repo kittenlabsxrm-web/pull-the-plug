@@ -1,11 +1,12 @@
 # Dependencies
 node_modules/
 
-# Next.js and Amplify Gen 3 build outputs
+# Next.js and Amplify Gen 2 build outputs
 .next/
 /.amplify/
 out/
 dist/
+amplify_outputs.json
 
 # Secrets and local environment
 .env*

@@ -1,9 +1,0 @@
-# Exclude local PoC scripts, zips, docs, and secrets from Amplify source uploads
-lambda-poc/
-docs/
-.secrets/
-.git/
-*.zip
-*.log
-.env*
-.local-runs-store.json

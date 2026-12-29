@@ -1,0 +1,25 @@
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        - npm ci --cache .npm --prefer-offline
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci --cache .npm --prefer-offline
+        - node -e "const fs=require('fs'); const out=JSON.parse(fs.readFileSync('amplify_outputs.json','utf8')); const lines=[]; if(out.data&&out.data.url) lines.push('AMPLIFY_DATA_URL='+out.data.url); if(out.data&&out.data.api_key) lines.push('AMPLIFY_DATA_API_KEY='+out.data.api_key); for(const k of ['CHAOS_WORKER_URL','CHAOS_WORKER_SECRET']){ if(process.env[k]) lines.push(k+'='+process.env[k]); } fs.appendFileSync('.env.production', lines.join('\n')+'\n');"
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .npm/**/*
+      - .next/cache/**/*
+      - node_modules/**/*

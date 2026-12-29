@@ -215,7 +215,7 @@ export default function EvidencePanel({ run, activePlug }: EvidencePanelProps) {
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-500">Persistence</span>
-                <span className="text-neutral-900">Amplify Gen 3 Postgres 17</span>
+                <span className="text-neutral-900">Amplify Gen 2 Data (AppSync + DynamoDB)</span>
               </div>
             </div>
             <div className="bg-[#faf8f4] border border-[var(--border)] rounded p-3 flex flex-col justify-between">

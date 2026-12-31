@@ -21,7 +21,7 @@ export default function FragilityIndex({ open, onClose, rows }: FragilityIndexPr
             <div>
               <h2 className="text-sm font-semibold tracking-tight">Third-Party Fragility Index</h2>
               <p className="font-mono-tech text-[11px] text-neutral-400">
-                Live SQL view: public.origin_verdict_stats (security_invoker = true)
+                Live cross-site aggregate from AWS Amplify Gen 2 Data (AppSync + DynamoDB)
               </p>
             </div>
           </div>

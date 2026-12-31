@@ -4,7 +4,7 @@
 **Live App:** https://main.d3pnlmdv55ofib.amplifyapp.com  
 **Hosted Lab Target:** https://main.d3pnlmdv55ofib.amplifyapp.com/lab/roastlab  
 **GitHub Repository:** https://github.com/kittenlabsxrm-web/pull-the-plug  
-**Demo Video:** https://youtu.be/l4NY6Ix4X1Q  
+**Demo Video:** https://youtu.be/1Z_SbfyeWYA  
 
 ## What I Built and Why It Matters
 
@@ -111,6 +111,6 @@ With DynamoDB-backed rate limits capped at 10 runs/IP/hour and 80 runs/day globa
 - **Live App:** https://main.d3pnlmdv55ofib.amplifyapp.com
 - **Hosted Chaos Lab:** https://main.d3pnlmdv55ofib.amplifyapp.com/lab/roastlab
 - **GitHub Repository:** https://github.com/kittenlabsxrm-web/pull-the-plug
-- **Demo Video (under 3 min):** https://youtu.be/l4NY6Ix4X1Q
+- **Demo Video (under 3 min):** https://youtu.be/1Z_SbfyeWYA
 - **Agent Toolkit Proof:** https://github.com/kittenlabsxrm-web/pull-the-plug/blob/main/docs/proof/agent-toolkit-log.md
 - **Cloud Lambda Benchmark Proof:** https://github.com/kittenlabsxrm-web/pull-the-plug/blob/main/docs/proof/cloud-lambda-poc.json

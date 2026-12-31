@@ -7,6 +7,9 @@ Built for the **AWS "Amplify Your Ideas" Hackathon** (`#workplace-efficiency`).
 - **Live App:** [https://main.d3pnlmdv55ofib.amplifyapp.com](https://main.d3pnlmdv55ofib.amplifyapp.com)
 - **Hosted Chaos Lab Target:** [https://main.d3pnlmdv55ofib.amplifyapp.com/lab/roastlab](https://main.d3pnlmdv55ofib.amplifyapp.com/lab/roastlab)
 - **Health Check:** [https://main.d3pnlmdv55ofib.amplifyapp.com/api/health](https://main.d3pnlmdv55ofib.amplifyapp.com/api/health)
+- **Demo Video (under 3 min):** [https://youtu.be/l4NY6Ix4X1Q](https://youtu.be/l4NY6Ix4X1Q)
+- **AWS Builder Center Hackathon Entry:** [Pull the Plug on AWS Builder Center](https://builder.aws.com/project/3O074vCGXBVdses31HB3jnsfTz9/pull-the-plug-industrial-third-party-chaos-bench-on-aws-amplify)
+- **AWS Builder Center Article:** [Unplugging Third-Party Web Dependencies Inside 512 MB Free-Plan Lambda and AWS Amplify Gen 2](https://builder.aws.com/content/3OELcUFxeA53YKb2TeNCXDiaja2/pull-the-plug-unplugging-third-party-web-dependencies-inside-512-mb-free-plan-lambda-and-aws-amplify-gen-2)
 
 ## What It Solves
 

@@ -4,7 +4,7 @@
 **Live App:** https://main.d3pnlmdv55ofib.amplifyapp.com  
 **Hosted Lab Target:** https://main.d3pnlmdv55ofib.amplifyapp.com/lab/roastlab  
 **GitHub Repository:** https://github.com/kittenlabsxrm-web/pull-the-plug  
-**Demo Video:** `[YOUTUBE_DEMO_URL]`  
+**Demo Video:** https://youtu.be/l4NY6Ix4X1Q  
 
 ## What I Built and Why It Matters
 
@@ -72,7 +72,17 @@ Using the same official **`aws-amplify` (v3)** skill from the AWS Agent Toolkit,
 
 ## Community Tip: Using the Official `aws-amplify` v3 Skill
 
-Installing the official **`aws-amplify` (v3)** skill via `aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1` (verbatim log in `docs/proof/agent-toolkit-log.md`) guided both Gen 3 and Gen 2 cleanly. Three practical Gen 2 tips that saved real debugging time:
+Installing the official **`aws-amplify` (v3)** skill via `aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1` (full verbatim log in `docs/proof/agent-toolkit-log.md`) guided both Gen 3 and Gen 2 cleanly:
+
+```text
+> aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+Installed aws-amplify (v3) to Codex - C:\Users\yefan/.agents/skills/.
+
+> aws agent-toolkit list-installed-skills
+"name": "aws-amplify", "path": "C:\\Users\\yefan/.agents\\skills\\aws-amplify\\SKILL.md"
+```
+
+Three practical Gen 2 tips that saved real debugging time:
 
 - **Add `amplify/package.json` with `{"type": "module"}`** when your root Next.js `package.json` does not set `"type": "module"`, otherwise `npx ampx pipeline-deploy` (`tsx/esm/api`) can fail with `ERR_MODULE_NOT_FOUND` on `./data/resource` even after `tsc` passes.
 - **Inject runtime vars into `.env.production` in `amplify.yml`**, because Amplify SSR server routes need `AMPLIFY_DATA_URL`, `AMPLIFY_DATA_API_KEY`, and branch secrets available at compute runtime.
@@ -101,6 +111,6 @@ With DynamoDB-backed rate limits capped at 10 runs/IP/hour and 80 runs/day globa
 - **Live App:** https://main.d3pnlmdv55ofib.amplifyapp.com
 - **Hosted Chaos Lab:** https://main.d3pnlmdv55ofib.amplifyapp.com/lab/roastlab
 - **GitHub Repository:** https://github.com/kittenlabsxrm-web/pull-the-plug
-- **Demo Video (under 3 min):** `[YOUTUBE_DEMO_URL]`
+- **Demo Video (under 3 min):** https://youtu.be/l4NY6Ix4X1Q
 - **Agent Toolkit Proof:** https://github.com/kittenlabsxrm-web/pull-the-plug/blob/main/docs/proof/agent-toolkit-log.md
 - **Cloud Lambda Benchmark Proof:** https://github.com/kittenlabsxrm-web/pull-the-plug/blob/main/docs/proof/cloud-lambda-poc.json

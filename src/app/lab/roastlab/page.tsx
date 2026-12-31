@@ -34,7 +34,7 @@ export default function RoastLabTargetPage() {
         }}
       >
         <div className="container" style={{ maxWidth: 880 }}>
-          <div className="columns is-variable is-5 is-vcentered">
+          <div className="columns is-variable is-5">
             <div className="column is-7">
               <div className="box has-background-grey-darker has-text-light p-5">
                 <span className="tag is-warning is-light mb-3">Small-batch Ethiopian roast</span>
@@ -78,12 +78,14 @@ export default function RoastLabTargetPage() {
                 >
                   Complete Order
                 </button>
-                <div
-                  id="order-confirm"
-                  className="notification is-success is-light mt-3 p-3"
-                  style={{ display: "none" }}
-                >
-                  Order confirmed
+                <div style={{ minHeight: 96 }}>
+                  <div
+                    id="order-confirm"
+                    className="notification is-success is-light mt-3 p-3"
+                    style={{ display: "none" }}
+                  >
+                    Order confirmed
+                  </div>
                 </div>
               </div>
             </div>

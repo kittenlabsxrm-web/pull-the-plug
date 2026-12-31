@@ -18,13 +18,14 @@ interface VisualComparatorProps {
 
 function PixelDiffCanvas({
   baselineUrl,
-  unpluggedUrl
+  unpluggedUrl,
+  netImpactPct
 }: {
   baselineUrl: string;
   unpluggedUrl: string;
+  netImpactPct: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [computedPct, setComputedPct] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +61,6 @@ function PixelDiffCanvas({
       const dataA = ctxA.getImageData(0, 0, w, h).data;
       const dataB = ctxB.getImageData(0, 0, w, h).data;
       const out = ctx.createImageData(w, h);
-      let diffCount = 0;
 
       for (let i = 0; i < dataA.length; i += 4) {
         const dr = Math.abs(dataA[i] - dataB[i]);
@@ -68,8 +68,7 @@ function PixelDiffCanvas({
         const db = Math.abs(dataA[i + 2] - dataB[i + 2]);
         const delta = (dr + dg + db) / 3;
 
-        if (delta > 22) {
-          diffCount += 1;
+        if (delta > 26) {
           out.data[i] = 220;
           out.data[i + 1] = 38;
           out.data[i + 2] = 38;
@@ -86,7 +85,6 @@ function PixelDiffCanvas({
       }
 
       ctx.putImageData(out, 0, 0);
-      setComputedPct(Number(((diffCount / (w * h)) * 100).toFixed(2)));
     };
 
     const onLoad = () => {
@@ -109,7 +107,7 @@ function PixelDiffCanvas({
       <canvas ref={canvasRef} className="w-full h-full object-contain block" />
       <div className="absolute top-3 left-3 flex items-center gap-2 px-2.5 py-1 rounded bg-black/75 border border-white/15 text-[11px] font-mono-tech text-neutral-100">
         <span className="inline-block w-2 h-2 rounded-full bg-red-500" />
-        PIXEL DELTA MAP {computedPct !== null ? `(${computedPct.toFixed(2)}%)` : ""}
+        PIXEL DELTA MAP (NET {netImpactPct.toFixed(2)}%)
       </div>
     </div>
   );
@@ -255,7 +253,11 @@ export default function VisualComparator({
             </div>
           </div>
         ) : viewMode === "diff" ? (
-          <PixelDiffCanvas baselineUrl={baselineUrl} unpluggedUrl={unpluggedUrl} />
+          <PixelDiffCanvas
+            baselineUrl={baselineUrl}
+            unpluggedUrl={unpluggedUrl}
+            netImpactPct={activePlug.net_visual_impact_pct}
+          />
         ) : viewMode === "side" ? (
           <div className="grid grid-cols-2 gap-1 w-full h-full bg-[#2c3038] p-1">
             <div className="relative bg-[#111317] overflow-hidden">
